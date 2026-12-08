@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StageRadar — Distributed Opportunity Radar</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --indigo: #4f46e5;
+      --indigo-hover: #4338ca;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --blue: #0284c7;
+      --blue-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --console-bg: #0f172a;
+      --console-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.18);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5 0%, #059669 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .status-pill.online {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .status-pill.offline {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-pill.online .status-dot {
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.16s ease;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--indigo-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: #047857;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Control Bar */
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+    }
+
+    .field input,
+    .field select {
+      height: 39px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    .actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .banner.visible {
+      display: flex;
+    }
+
+    .banner.error {
+      background: var(--rose-soft);
+      color: #9f1239;
+      border: 1px solid var(--rose-border);
+    }
+
+    .banner.info {
+      background: var(--indigo-soft);
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .banner.warn {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-accent-indigo { color: var(--indigo); }
+    .kpi-accent-emerald { color: var(--emerald); }
+    .kpi-accent-rose { color: var(--rose); }
+
+    /* Results Table Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    .filter-pill.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th.sortable:hover {
+      color: var(--indigo);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .score-high {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .score-mid {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .score-low {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .match-cell {
+      min-width: 110px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .match-pct-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .badge-new {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bae6fd;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-urgent {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid var(--rose-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-standard {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .offer-link {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .offer-link:hover {
+      color: var(--indigo);
+      text-decoration: underline;
+    }
+
+    .muted-cell {
+      color: var(--text-muted);
+    }
+
+    .explanation-cell {
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      max-width: 300px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--text-light);
+      font-size: 0.92rem;
+    }
+
+    /* Logs Console */
+    .console {
+      background: var(--console-bg);
+      color: var(--console-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      padding: 16px 20px;
+      max-height: 290px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-line {
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .log-line:last-child {
+      border-bottom: none;
+    }
+
+    .log-hit { color: #34d399; }
+    .log-miss { color: #fbbf24; }
+    .log-pool { color: #818cf8; }
+    .log-udp { color: #fb7185; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bench-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bench-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bench-metric {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .bench-metric strong {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .bench-speedup {
+      margin-top: 4px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .modal-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 1024px) {
+      .control-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .actions-group {
+        grid-column: 1 / -1;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 14px;
+      }
+      .control-grid,
+      .kpi-grid,
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- En-tête & statut -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">SR</div>
+        <div>
+          <h1>StageRadar — Distributed Opportunity Radar</h1>
+          <div class="brand-sub">Client Web temps réel connecté au serveur TCP multi-clients StageRadar</div>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="arch-badge">TCP :50000 · protocole.py · Pool(4)</span>
+        <span id="serverStatus" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="serverStatusText">Vérification...</span>
+        </span>
+        <button id="btnHeaderLogs" class="btn btn-secondary btn-sm" type="button">
+          Rafraîchir Logs
+        </button>
+      </div>
+    </header>
+
+    <!-- Barre de contrôle -->
+    <section class="control-card">
+      <div class="control-grid">
+        <div class="field">
+          <label for="inputKeywords">Mots-clés (séparés par ;)</label>
+          <input
+            id="inputKeywords"
+            type="text"
+            value="python;pfe;odoo;france"
+            placeholder="Ex: python;pfe;data;stage"
+          />
+        </div>
+
+        <div class="field">
+          <label for="selectDomaine">Domaine</label>
+          <select id="selectDomaine"></select>
+        </div>
+
+        <div class="field">
+          <label for="selectType">Type</label>
+          <select id="selectType"></select>
+        </div>
+
+        <div class="actions-group">
+          <button id="btnSearch" class="btn btn-primary" type="button">
+            Lancer le Radar
+          </button>
+          <button id="btnForce" class="btn btn-emerald" type="button">
+            Forcer Collecte
+          </button>
+          <button id="btnBenchmark" class="btn btn-secondary" type="button">
+            Benchmark
+          </button>
+        </div>
+      </div>
+
+      <div id="statusBanner" class="banner"></div>
+    </section>
+
+    <!-- Cartes KPI -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Offres trouvées</div>
+        <div id="kpiTotal" class="kpi-value kpi-accent-indigo">0</div>
+        <div id="kpiTotalSub" class="kpi-sub">En attente de recherche</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Urgentes (&lt; 7j) &amp; Nouvelles</div>
+        <div id="kpiUrgentNew" class="kpi-value kpi-accent-rose">0 / 0</div>
+        <div class="kpi-sub">Urgentes &lt; 7 jours · Nouvelles [NEW]</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Temps / Pool CPU</div>
+        <div id="kpiTime" class="kpi-value">—</div>
+        <div id="kpiPoolSub" class="kpi-sub">Pool(4) multiprocessing</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Gain vs séquentiel</div>
+        <div id="kpiGain" class="kpi-value kpi-accent-emerald">—</div>
+        <div id="kpiSourcesSub" class="kpi-sub">Collecte asynchrone asyncio</div>
+      </div>
+    </section>
+
+    <!-- Tableau des résultats -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          Résultats du Radar
+          <span id="resultsCountBadge" class="badge-standard">0 affichée(s)</span>
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" type="button">Toutes</button>
+          <button class="filter-pill" data-filter="urgent" type="button">Urgentes</button>
+          <button class="filter-pill" data-filter="new" type="button">Nouvelles [NEW]</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thSortScore" class="sortable" title="Cliquer pour inverser le tri par score">
+                Score <span id="sortIndicator">▼</span>
+              </th>
+              <th>% Match</th>
+              <th>Badge</th>
+              <th>Urgence</th>
+              <th>Intitulé</th>
+              <th>Organisme</th>
+              <th>Date expiration</th>
+              <th>Explication du score</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr>
+              <td colspan="8" class="empty-state">
+                Cliquez sur <strong>Lancer le Radar</strong> pour interroger le serveur TCP StageRadar (127.0.0.1:50000).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Journal Système -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Journal Système (Serveur TCP &amp; Pool CPU)</div>
+        <button id="btnRefreshLogs" class="btn btn-secondary btn-sm" type="button">
+          Rafraîchir Logs
+        </button>
+      </div>
+      <div id="logsConsole" class="console">En attente de connexion au serveur StageRadar...</div>
+    </section>
+  </div>
+
+  <!-- Modale Benchmark -->
+  <div id="benchmarkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="benchTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="benchTitle">Benchmark — Séquentiel vs Parallèle</h2>
+        <button id="btnCloseModalX" class="btn btn-secondary btn-sm" type="button">Fermer</button>
+      </div>
+      <div id="benchmarkBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btnCloseModal" class="btn btn-primary btn-sm" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Filtres strictement identiques à client_gui.py
+    const DOMAINES_FILTRE = {
+      "Tous domaines": [],
+      "IT": ["it", "informatique", "réseau", "network", "système", "support"],
+      "Software": ["software", "développeur", "developer", "programmation", "python", "java", "web"],
+      "Backend / API": ["backend", "api", "django", "flask", "fastapi", "python", "nodejs"],
+      "Data Science": ["data", "data science", "analytics", "sql", "pandas"],
+      "AI": ["ai", "ia", "intelligence artificielle", "machine learning", "deep learning", "ml"],
+      "DevOps": ["devops", "cloud", "docker", "kubernetes", "ci/cd", "linux"],
+      "Marketing": ["marketing", "growth", "digital", "communication"],
+      "Finance": ["finance", "audit", "comptabilité", "banque", "management"],
+      "Design": ["design", "ux", "ui", "figma", "graphisme"]
+    };
+
+    const TYPES_FILTRE = {
+      "Tous types": [],
+      "Stage été": ["stage été", "stage d'été", "summer intern", "summer internship", "stage"],
+      "Stage PFE": ["pfe", "fin d'études", "projet de fin d'études", "stage pfe"],
+      "Bourse": ["bourse", "scholarship", "master", "phd", "fellowship"]
+    };
+
+    let offresCourantes = [];
+    let filtreActif = "all";
+    let triScoreDesc = true;
+    let enChargement = false;
+
+    const elInputKeywords = document.getElementById("inputKeywords");
+    const elSelectDomaine = document.getElementById("selectDomaine");
+    const elSelectType = document.getElementById("selectType");
+    const elBtnSearch = document.getElementById("btnSearch");
+    const elBtnForce = document.getElementById("btnForce");
+    const elBtnBenchmark = document.getElementById("btnBenchmark");
+    const elBtnRefreshLogs = document.getElementById("btnRefreshLogs");
+    const elBtnHeaderLogs = document.getElementById("btnHeaderLogs");
+    const elBanner = document.getElementById("statusBanner");
+    const elServerStatus = document.getElementById("serverStatus");
+    const elServerStatusText = document.getElementById("serverStatusText");
+    const elResultsBody = document.getElementById("resultsBody");
+    const elResultsCountBadge = document.getElementById("resultsCountBadge");
+    const elLogsConsole = document.getElementById("logsConsole");
+    const elModal = document.getElementById("benchmarkModal");
+    const elBenchmarkBody = document.getElementById("benchmarkBody");
+
+    function initSelecteurs() {
+      Object.keys(DOMAINES_FILTRE).forEach((dom) => {
+        const opt = document.createElement("option");
+        opt.value = dom;
+        opt.textContent = dom;
+        elSelectDomaine.appendChild(opt);
+      });
+      Object.keys(TYPES_FILTRE).forEach((typ) => {
+        const opt = document.createElement("option");
+        opt.value = typ;
+        opt.textContent = typ;
+        elSelectType.appendChild(opt);
+      });
+    }
+
+    function escapeHtml(texte) {
+      return String(texte ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeUrl(url) {
+      const val = String(url ?? "").trim();
+      if (val.startsWith("http://") || val.startsWith("https://")) {
+        return val;
+      }
+      return "#";
+    }
+
+    function setServeurEtat(enLigne, message) {
+      elServerStatus.classList.remove("online", "offline");
+      elServerStatus.classList.add(enLigne ? "online" : "offline");
+      elServerStatusText.textContent = message;
+    }
+
+    function afficherBanner(type, message) {
+      if (!message) {
+        elBanner.className = "banner";
+        elBanner.textContent = "";
+        return;
+      }
+      elBanner.className = `banner visible ${type}`;
+      elBanner.textContent = message;
+    }
+
+    function setChargement(actif, boutonSource = null) {
+      enChargement = actif;
+      const boutons = [elBtnSearch, elBtnForce, elBtnBenchmark, elBtnRefreshLogs, elBtnHeaderLogs];
+      boutons.forEach((btn) => {
+        btn.disabled = actif;
+      });
+      if (!actif) {
+        elBtnSearch.textContent = "Lancer le Radar";
+        elBtnForce.textContent = "Forcer Collecte";
+        elBtnBenchmark.textContent = "Benchmark";
+      } else if (boutonSource === "search") {
+        elBtnSearch.innerHTML = '<span class="spinner"></span> Recherche...';
+      } else if (boutonSource === "force") {
+        elBtnForce.innerHTML = '<span class="spinner"></span> Collecte...';
+      } else if (boutonSource === "benchmark") {
+        elBtnBenchmark.innerHTML = '<span class="spinner"></span> Benchmark...';
+      }
+    }
+
+    function construireRequeteMotsCles() {
+      const saisie = elInputKeywords.value
+        .split(";")
+        .map((m) => m.trim())
+        .filter(Boolean);
+      const extrasDomaine = DOMAINES_FILTRE[elSelectDomaine.value] || [];
+      const extrasType = TYPES_FILTRE[elSelectType.value] || [];
+
+      const vus = new Set(saisie.map((m) => m.toLowerCase()));
+      [...extrasDomaine, ...extrasType].forEach((mot) => {
+        if (!vus.has(mot.toLowerCase())) {
+          saisie.push(mot);
+          vus.add(mot.toLowerCase());
+        }
+      });
+
+      return saisie.join(";");
+    }
+
+    function mettreAJourKPI(offres, resumePerf) {
+      const total = offres.length;
+      const urgentes = offres.filter((o) => o.EstUrgente).length;
+      const nouvelles = offres.filter((o) => o.est_nouvelle).length;
+
+      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiTotalSub").textContent = total > 0
+        ? "Opportunités pertinentes (Score > 0)"
+        : "Aucune offre correspondante";
+
+      document.getElementById("kpiUrgentNew").textContent = `${urgentes} / ${nouvelles}`;
+
+      if (resumePerf) {
+        const matchTemps = resumePerf.match(/en\s+([\d.]+s)/i);
+        const matchPool = resumePerf.match(/Pool CPU:\s*([\d.]+s)/i);
+        const matchGain = resumePerf.match(/Gain\s*(~?[\d.]+x)/i);
+        const matchSources = resumePerf.match(/^(\d+\s+sources)/i);
+
+        document.getElementById("kpiTime").textContent = matchTemps ? matchTemps[1] : "—";
+        document.getElementById("kpiPoolSub").textContent = matchPool
+          ? `Pool CPU : ${matchPool[1]}`
+          : resumePerf;
+
+        document.getElementById("kpiGain").textContent = matchGain ? matchGain[1] : "—";
+        document.getElementById("kpiSourcesSub").textContent = matchSources
+          ? `${matchSources[1]} interrogées`
+          : "Collecte asynchrone asyncio";
+      }
+    }
+
+    function afficherLogs(logs) {
+      if (!Array.isArray(logs) || logs.length === 0) {
+        elLogsConsole.textContent = "Aucun log disponible pour le moment.";
+        return;
+      }
+      elLogsConsole.innerHTML = logs
+        .map((ligne) => {
+          let cls = "log-line";
+          if (/HIT/i.test(ligne)) cls += " log-hit";
+          else if (/MISS|FORCED/i.test(ligne)) cls += " log-miss";
+          else if (/Pool|PID/i.test(ligne)) cls += " log-pool";
+          else if (/UDP|Alerte/i.test(ligne)) cls += " log-udp";
+          return `<div class="${cls}">${escapeHtml(ligne)}</div>`;
+        })
+        .join("");
+      elLogsConsole.scrollTop = elLogsConsole.scrollHeight;
+    }
+
+    function afficherTableau() {
+      let liste = [...offresCourantes];
+      if (filtreActif === "urgent") {
+        liste = liste.filter((o) => o.EstUrgente);
+      } else if (filtreActif === "new") {
+        liste = liste.filter((o) => o.est_nouvelle);
+      }
+
+      liste.sort((a, b) => {
+        const diff = (b.Score - a.Score) || (Number(b.EstUrgente) - Number(a.EstUrgente));
+        return triScoreDesc ? diff : -diff;
+      });
+
+      elResultsCountBadge.textContent = `${liste.length} affichée(s)`;
+
+      if (liste.length === 0) {
+        elResultsBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="empty-state">
+              Aucune opportunité à afficher pour ce filtre.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      elResultsBody.innerHTML = liste
+        .map((o) => {
+          const scoreCls = o.Score >= 20 ? "score-high" : o.Score >= 10 ? "score-mid" : "score-low";
+          const pct = Math.max(0, Math.min(100, Number(o.match_pct) || 0));
+          const badgeNew = o.est_nouvelle ? '<span class="badge-new">[NEW]</span>' : '<span class="muted-cell">—</span>';
+          const badgeUrg = o.EstUrgente
+            ? '<span class="badge-urgent">URGENT (&lt;7j)</span>'
+            : '<span class="badge-standard">Standard</span>';
+          const url = sanitizeUrl(o.Url);
+
+          return `
+            <tr>
+              <td><span class="score-pill ${scoreCls}">${o.Score}</span></td>
+              <td class="match-cell">
+                <div class="match-row">
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                  <span class="match-pct-text">${pct}%</span>
+                </div>
+              </td>
+              <td>${badgeNew}</td>
+              <td>${badgeUrg}</td>
+              <td>
+                <a class="offer-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(o.Titre)} ↗
+                </a>
+              </td>
+              <td class="muted-cell">${escapeHtml(o.Organisme)}</td>
+              <td class="muted-cell">${escapeHtml(o.DateLimite)}</td>
+              <td class="explanation-cell">${escapeHtml(o.explication_score)}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    async function appelerApi(url) {
+      const resp = await fetch(url);
+      const data = await resp.json();
+      if (!resp.ok) {
+        if (resp.status === 503) {
+          setServeurEtat(false, "Serveur TCP :50000 hors-ligne");
+        }
+        throw new Error(data.message || data.error || `Erreur HTTP ${resp.status}`);
+      }
+      setServeurEtat(true, "TCP :50000 Connecté");
+      return data;
+    }
+
+    async function lancerRecherche(forcer = false) {
+      if (enChargement) return;
+      const motsCles = construireRequeteMotsCles();
+      if (!motsCles) {
+        afficherBanner("warn", "Veuillez saisir au moins un mot-clé ou sélectionner un domaine/type.");
+        return;
+      }
+
+      afficherBanner(null, "");
+      setChargement(true, forcer ? "force" : "search");
+      try {
+        const url = `/api/search?q=${encodeURIComponent(motsCles)}&force=${forcer ? 1 : 0}`;
+        const data = await appelerApi(url);
+        offresCourantes = Array.isArray(data.offres) ? data.offres : [];
+        mettreAJourKPI(offresCourantes, data.resume_perf || "");
+        afficherTableau();
+        if (data.logs) {
+          afficherLogs(data.logs);
+        }
+        if (data.resume_perf) {
+          afficherBanner("info", data.resume_perf);
+        }
+      } catch (err) {
+        afficherBanner("error", err.message);
+      } finally {
+        setChargement(false);
+      }
+    }
+
+    async function rafraichirLogs() {
+      if (enChargement) return;
+      setChargement(true);
+      try {
+        const data = await appelerApi("/api/logs");
+        afficherLogs(data.logs || []);
+      } catch (err) {
+        afficherBanner("error", err.message);
+        elLogsConsole.textContent = `[ERREUR] ${err.message}`;
+      } finally {
+        setChargement(false);
+      }
+    }
+
+    async function lancerBenchmark() {
+      if (enChargement) return;
+      afficherBanner(null, "");
+      setChargement(true, "benchmark");
+      try {
+        const b = await appelerApi("/api/benchmark");
+        const gainPool = b.temps_scoring_pool > 0
+          ? (b.temps_scoring_seq / b.temps_scoring_pool).toFixed(2)
+          : "1.00";
+
+        elBenchmarkBody.innerHTML = `
+          <div class="bench-card">
+            <h3>Collecte I/O-bound (${escapeHtml(b.echantillon)} sources)</h3>
+            <div class="bench-metric">
+              <span>Boucle séquentielle</span>
+              <strong>${Number(b.temps_sequentiel).toFixed(3)} s</strong>
+            </div>
+            <div class="bench-metric">
+              <span>Parallèle (asyncio.gather)</span>
+              <strong>${Number(b.temps_parallele).toFixed(3)} s</strong>
+            </div>
+            <div class="bench-speedup">
+              Accélération : ${Number(b.acceleration).toFixed(2)}x
+            </div>
+          </div>
+
+          <div class="bench-card">
+            <h3>Scoring CPU-bound (${escapeHtml(b.nb_offres_scoring)} offres)</h3>
+            <div class="bench-metric">
+              <span>Séquentiel</span>
+              <strong>${Number(b.temps_scoring_seq).toFixed(3)} s</strong>
+            </div>
+            <div class="bench-metric">
+              <span>Parallèle (multiprocessing.Pool)</span>
+              <strong>${Number(b.temps_scoring_pool).toFixed(3)} s</strong>
+            </div>
+            <div class="bench-speedup">
+              Ratio CPU Pool : ${gainPool}x
+            </div>
+          </div>
+        `;
+        elModal.classList.add("open");
+      } catch (err) {
+        afficherBanner("error", err.message);
+      } finally {
+        setChargement(false);
+      }
+    }
+
+    // Événements
+    elBtnSearch.addEventListener("click", () => lancerRecherche(false));
+    elBtnForce.addEventListener("click", () => lancerRecherche(true));
+    elBtnBenchmark.addEventListener("click", lancerBenchmark);
+    elBtnRefreshLogs.addEventListener("click", rafraichirLogs);
+    elBtnHeaderLogs.addEventListener("click", rafraichirLogs);
+
+    elInputKeywords.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        lancerRecherche(false);
+      }
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        filtreActif = pill.dataset.filter;
+        afficherTableau();
+      });
+    });
+
+    document.getElementById("thSortScore").addEventListener("click", () => {
+      triScoreDesc = !triScoreDesc;
+      document.getElementById("sortIndicator").textContent = triScoreDesc ? "▼" : "▲";
+      afficherTableau();
+    });
+
+    const fermerModal = () => elModal.classList.remove("open");
+    document.getElementById("btnCloseModal").addEventListener("click", fermerModal);
+    document.getElementById("btnCloseModalX").addEventListener("click", fermerModal);
+    elModal.addEventListener("click", (e) => {
+      if (e.target === elModal) fermerModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fermerModal();
+    });
+
+    // Initialisation
+    initSelecteurs();
+    rafraichirLogs();
+  </script>
+</body>
+</html>

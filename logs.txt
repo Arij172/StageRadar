@@ -1,0 +1,25 @@
+[10:09:38] Serveur TCP démarré sur 127.0.0.1:50000.
+[10:09:47] Cache MISS — Collecte web : 28 sources, 161 offres, 0 nouvelles.
+[10:09:47] Résumé quotidien initial généré (resume_jour.txt).
+[10:10:12] Cache HIT — Réponse instantanée (161 offres en mémoire).
+[10:10:12] [Load Balancing Pool(4)] PID 2228: 22 offres | PID 7184: 73 offres | PID 18852: 33 offres | PID 30936: 33 offres
+[10:10:12] Alerte UDP envoyée : ALERTE TOP SCORE (20 pts) : Backend Software Engineering, UNICEF - Python_Org
+[10:14:54] Cache MISS — Collecte web : 28 sources, 210 offres, 56 nouvelles.
+[10:20:11] Cache MISS — Collecte web : 28 sources, 176 offres, 10 nouvelles.
+[10:25:29] Cache MISS — Collecte web : 28 sources, 162 offres, 0 nouvelles.
+[10:30:44] Cache MISS — Collecte web : 28 sources, 151 offres, 0 nouvelles.
+[10:36:01] Cache MISS — Collecte web : 28 sources, 162 offres, 11 nouvelles.
+[10:41:15] Cache MISS — Collecte web : 28 sources, 176 offres, 14 nouvelles.
+[10:42:05] Collecte forcée demandée par le client
+[10:42:14] Cache MISS — Collecte web : 28 sources, 176 offres, 0 nouvelles.
+[10:42:14] [Load Balancing Pool(4)] PID 2228: 33 offres | PID 7184: 55 offres | PID 18852: 44 offres | PID 30936: 44 offres
+[10:42:14] Alerte UDP envoyée : ALERTE TOP SCORE (20 pts) : Backend Engineer, Data Pipelines, Adanos Software GmbH - Python_Org
+[10:42:30] Cache HIT — Réponse instantanée (176 offres en mémoire).
+[10:42:30] [Load Balancing Pool(4)] PID 2228: 44 offres | PID 7184: 55 offres | PID 18852: 44 offres | PID 30936: 33 offres
+[10:42:30] Alerte UDP envoyée : ALERTE TOP SCORE (20 pts) : Backend Engineer, Data Pipelines, Adanos Software GmbH - Python_Org
+[10:42:38] Cache HIT — Réponse instantanée (176 offres en mémoire).
+[10:42:38] [Load Balancing Pool(4)] PID 2228: 33 offres | PID 7184: 55 offres | PID 18852: 44 offres | PID 30936: 44 offres
+[10:42:38] Alerte UDP envoyée : ALERTE TOP SCORE (40 pts) : University of Chinese Academy of Sciences (UCAS) Scholarships 2027 in China – Fully Funded Master’s and PhD Scholarships for International Students - Opportunities_Youth
+[10:47:30] Cache MISS — Collecte web : 28 sources, 152 offres, 5 nouvelles.
+[10:53:00] Cache MISS — Collecte web : 28 sources, 155 offres, 14 nouvelles.
+[16:59:28] Cache MISS — Collecte web : 28 sources, 13 offres, 13 nouvelles.

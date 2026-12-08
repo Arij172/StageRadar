@@ -1,0 +1,7 @@
+=== StageRadar - Résumé du jour (2026-12-08 17:02:48) ===
+
+1. [50 pts | URGENT (<7j)] [MODE DÉMO - Hors-ligne] Stage PFE Intelligence Artificielle & Python - Paris - TechNova Paris (Démo) (limite : 2026-12-11) -> https://demo-hors-ligne.local/stageradar
+2. [50 pts | URGENT (<7j)] [MODE DÉMO - Hors-ligne] Stage PFE Développeur Odoo ERP & Python - Bruxelles - Brussels ERP Solutions (Démo) (limite : 2026-12-12) -> https://demo-hors-ligne.local/stageradar
+3. [35 pts | URGENT (<7j)] [MODE DÉMO - Hors-ligne] Bourse d'Excellence Eiffel Master / Ingénieur - Campus France (Démo) (limite : 2026-12-13) -> https://demo-hors-ligne.local/stageradar
+4. [35 pts | URGENT (<7j)] [MODE DÉMO - Hors-ligne] Bourse d'Excellence Algérie - Campus France & Master - Campus France Algérie (Démo) (limite : 2026-12-13) -> https://demo-hors-ligne.local/stageradar
+5. [10 pts | Standard] [MODE DÉMO - Hors-ligne] Stage Ingénieur Logiciel Python - Genève / Zurich - Helvetia Tech Lab (Démo) (limite : 2026-12-28) -> https://demo-hors-ligne.local/stageradar
