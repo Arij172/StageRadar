@@ -37,8 +37,4 @@ Agrégateur intelligent et distribué d'offres de stages, PFE et bourses d'étud
    ```
    Puis ouvrir `http://127.0.0.1:8080` dans votre navigateur. Le client Web interroge le même serveur TCP (`127.0.0.1:50000`) via `protocole.py` en parallèle du client Tkinter.
 
-## Tests
 
-```bash
-python test_stageradar.py
-```
